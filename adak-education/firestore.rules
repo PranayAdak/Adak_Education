@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /adakPublic/{docId} {
+      // Public website content can be read without student login.
+      allow read: if true;
+      // Only this Firebase Authentication user can create/update/delete shared data.
+      allow create, update, delete: if request.auth != null
+        && request.auth.uid == "E1xD666FXQat0VjrtFvu103nSgq2";
+    }
+  }
+}
